@@ -72,9 +72,7 @@ class MavenDriver implements Driver {
 
   MavenDriver(JUnitPlatformMojo mojo) {
     this.mojo = mojo;
-    this.repositories = new ArrayList<>();
-    repositories.addAll(mojo.getMavenProject().getRemotePluginRepositories());
-    repositories.addAll(mojo.getMavenProject().getRemoteProjectRepositories());
+    this.repositories = new ArrayList<>(mojo.getMavenProject().getRemoteProjectRepositories());
     this.repositorySystem = mojo.getMavenResolver();
     this.session = mojo.getMavenRepositorySession();
   }
